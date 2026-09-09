@@ -1,4 +1,4 @@
-package com.hyedam.instagram.member.repository.repository;
+package com.hyedam.instagram.member.repository;
 
 import com.hyedam.instagram.member.entity.Member;
 import java.util.Optional;
@@ -7,5 +7,5 @@ import java.util.UUID;
 public interface MemberRepository {
     Member save(Member member);
     Optional<Member> findByUuid(UUID uuid);
-    Optional<Member> findByLoginId(String LoginId);
+    Optional<Member> findByLoginId(String loginId);
 }
