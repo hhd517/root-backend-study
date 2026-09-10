@@ -3,10 +3,13 @@ package com.hyedam.instagram.member.service;
 import com.hyedam.instagram.member.dto.MemberSignupRequestDto;
 import com.hyedam.instagram.member.entity.Member;
 import com.hyedam.instagram.member.exception.DuplicateLoginIdException;
+import com.hyedam.instagram.member.exception.MemberNotFoundException;
 import com.hyedam.instagram.member.repository.MemberRepository;
 import com.hyedam.instagram.member.util.PasswordEncoder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -32,5 +35,11 @@ public class MemberServiceImpl implements MemberService {
                 requestDto.bio(),
                 requestDto.link());
         return memberRepository.save(member);
+    }
+
+    @Override
+    public Member getProfile(UUID uuid) {
+        return memberRepository.findByUuid(uuid)
+                .orElseThrow(() -> new MemberNotFoundException("회원이 존재하지 않습니다."));
     }
 }
