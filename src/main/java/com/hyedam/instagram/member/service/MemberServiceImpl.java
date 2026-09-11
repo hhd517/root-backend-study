@@ -41,20 +41,26 @@ public class MemberServiceImpl implements MemberService {
 
     @Override
     public Member getProfile(UUID uuid) {
-        return memberRepository.findByUuid(uuid)
-                .orElseThrow(() -> new MemberNotFoundException("회원이 존재하지 않습니다."));
+        return getActiveMember(uuid);
     }
 
     @Override
     public Member updateProfile(UUID uuid, MemberUpdateRequestDto requestDto) {
         Member member = getActiveMember(uuid);
-        member.updatePofile(
+        member.updateProfile(
                 requestDto.name(),
                 requestDto.username(),
                 requestDto.gender(),
                 requestDto.bio(),
                 requestDto.link());
         return memberRepository.save(member);
+    }
+
+    @Override
+    public void withdraw(UUID uuid) {
+        Member member = getActiveMember(uuid);
+        member.withdraw();
+        memberRepository.save(member);
     }
 
     private Member getActiveMember(UUID uuid) {

@@ -10,4 +10,5 @@ public interface MemberService {
     Member signup(MemberSignupRequestDto requestDto);
     Member getProfile(UUID uuid);
     Member updateProfile(UUID uuid, MemberUpdateRequestDto requestDto);
+    void withdraw(UUID uuid);
 }

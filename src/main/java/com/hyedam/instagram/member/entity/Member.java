@@ -33,7 +33,7 @@ public class Member {
         this.updatedAt = this.createdAt;
     }
 
-    public void updatePofile(String name, String username, Gender gender,
+    public void updateProfile(String name, String username, Gender gender,
                              String bio, String link) {
         this.name = name;
         this.username = username;

@@ -43,4 +43,11 @@ public class MemberController {
         Member member = memberService.updateProfile(uuid, requestDto);
         return ResponseEntity.ok(MemberResponseDto.from(member));
     }
+
+    @Operation(summary = "회원 탈퇴")
+    @DeleteMapping("/{uuid}")
+    public ResponseEntity<MemberResponseDto> withdraw(@PathVariable UUID uuid) {
+        memberService.withdraw(uuid);
+        return ResponseEntity.noContent().build();
+    }
 }
