@@ -2,6 +2,7 @@ package com.hyedam.instagram.member.controller;
 
 import com.hyedam.instagram.member.dto.MemberResponseDto;
 import com.hyedam.instagram.member.dto.MemberSignupRequestDto;
+import com.hyedam.instagram.member.dto.MemberUpdateRequestDto;
 import com.hyedam.instagram.member.entity.Member;
 import com.hyedam.instagram.member.service.MemberService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -32,6 +33,14 @@ public class MemberController {
     @GetMapping("/{uuid}")
     public ResponseEntity<MemberResponseDto> getProfile(@PathVariable UUID uuid) {
         Member member = memberService.getProfile(uuid);
+        return ResponseEntity.ok(MemberResponseDto.from(member));
+    }
+
+    @Operation(summary = "프로필 수정")
+    @PatchMapping("/{uuid}")
+    public ResponseEntity<MemberResponseDto> updateProfile(
+            @PathVariable UUID uuid, @RequestBody MemberUpdateRequestDto requestDto) {
+        Member member = memberService.updateProfile(uuid, requestDto);
         return ResponseEntity.ok(MemberResponseDto.from(member));
     }
 }

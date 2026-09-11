@@ -17,4 +17,9 @@ public class MemberExceptionHandler {
     public ResponseEntity<String> handleMemberNotFound(MemberNotFoundException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
     }
+
+    @ExceptionHandler(MemberAlreadyWithdrawnException.class)
+    public ResponseEntity<String> handleMemberAlreadyWithdraw(MemberAlreadyWithdrawnException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
 }

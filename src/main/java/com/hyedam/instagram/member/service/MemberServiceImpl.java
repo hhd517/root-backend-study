@@ -1,8 +1,10 @@
 package com.hyedam.instagram.member.service;
 
 import com.hyedam.instagram.member.dto.MemberSignupRequestDto;
+import com.hyedam.instagram.member.dto.MemberUpdateRequestDto;
 import com.hyedam.instagram.member.entity.Member;
 import com.hyedam.instagram.member.exception.DuplicateLoginIdException;
+import com.hyedam.instagram.member.exception.MemberAlreadyWithdrawnException;
 import com.hyedam.instagram.member.exception.MemberNotFoundException;
 import com.hyedam.instagram.member.repository.MemberRepository;
 import com.hyedam.instagram.member.util.PasswordEncoder;
@@ -41,5 +43,26 @@ public class MemberServiceImpl implements MemberService {
     public Member getProfile(UUID uuid) {
         return memberRepository.findByUuid(uuid)
                 .orElseThrow(() -> new MemberNotFoundException("회원이 존재하지 않습니다."));
+    }
+
+    @Override
+    public Member updateProfile(UUID uuid, MemberUpdateRequestDto requestDto) {
+        Member member = getActiveMember(uuid);
+        member.updatePofile(
+                requestDto.name(),
+                requestDto.username(),
+                requestDto.gender(),
+                requestDto.bio(),
+                requestDto.link());
+        return memberRepository.save(member);
+    }
+
+    private Member getActiveMember(UUID uuid) {
+        Member member = memberRepository.findByUuid(uuid)
+                .orElseThrow(() -> new MemberNotFoundException("회원이 존재하지 않습니다."));
+        if (member.isDeleted()) {
+            throw new MemberAlreadyWithdrawnException("탈퇴한 회원입니다.");
+        }
+        return member;
     }
 }
