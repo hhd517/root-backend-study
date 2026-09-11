@@ -46,7 +46,7 @@ public class MemberController {
 
     @Operation(summary = "회원 탈퇴")
     @DeleteMapping("/{uuid}")
-    public ResponseEntity<MemberResponseDto> withdraw(@PathVariable UUID uuid) {
+    public ResponseEntity<Void> withdraw(@PathVariable UUID uuid) {
         memberService.withdraw(uuid);
         return ResponseEntity.noContent().build();
     }
