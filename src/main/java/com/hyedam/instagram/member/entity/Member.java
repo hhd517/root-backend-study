@@ -18,8 +18,8 @@ public class Member {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public Member(String loginId, String password, String name, String username,
-                  Gender gender, String bio, String link) {
+    private Member(String loginId, String password, String name, String username,
+                   Gender gender, String bio, String link) {
         this.uuid = UUID.randomUUID();
         this.loginId = loginId;
         this.password = password;
@@ -33,8 +33,13 @@ public class Member {
         this.updatedAt = this.createdAt;
     }
 
+    public static Member create(String loginId, String password, String name, String username,
+                                Gender gender, String bio, String link) {
+        return new Member(loginId, password, name, username, gender, bio, link);
+    }
+
     public void updateProfile(String name, String username, Gender gender,
-                             String bio, String link) {
+                              String bio, String link) {
         this.name = name;
         this.username = username;
         this.gender = gender;

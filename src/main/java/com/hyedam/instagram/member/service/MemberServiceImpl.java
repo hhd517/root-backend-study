@@ -28,7 +28,7 @@ public class MemberServiceImpl implements MemberService {
                 });
 
         String encodedPassword = passwordEncoder.encode(requestDto.password());
-        Member member = new Member(
+        Member member = Member.create(
                 requestDto.loginId(),
                 encodedPassword,
                 requestDto.name(),
