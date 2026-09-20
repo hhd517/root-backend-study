@@ -14,7 +14,7 @@ public class MemberRepositoryImpl implements MemberRepository {
 
     @Override
     public Member save(Member member) {
-        Optional<Member> existing = findByUuid(member.getUuid());
+        Optional<Member> existing = findByUuid(member.getId());
         if (existing.isPresent()) {
             members.remove(existing.get());
         }
@@ -25,7 +25,7 @@ public class MemberRepositoryImpl implements MemberRepository {
     @Override
     public Optional<Member> findByUuid(UUID uuid) {
         return members.stream()
-                .filter(member -> member.getUuid().equals(uuid))
+                .filter(member -> member.getId().equals(uuid))
                 .findFirst();
     }
 

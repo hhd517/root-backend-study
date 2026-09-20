@@ -29,7 +29,7 @@ public record MemberResponseDto(
 
     public static MemberResponseDto from(Member member) {
         return new MemberResponseDto(
-                member.getUuid(),
+                member.getId(),
                 member.getLoginId(),
                 member.getName(),
                 member.getUsername(),

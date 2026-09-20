@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @Getter
 public class Member {
-    private UUID uuid;
+    private UUID id;
     private String loginId;
     private String password;
     private String name;
@@ -20,7 +20,7 @@ public class Member {
 
     private Member(String loginId, String password, String name, String username,
                    Gender gender, String bio, String link) {
-        this.uuid = UUID.randomUUID();
+        this.id = UUID.randomUUID();
         this.loginId = loginId;
         this.password = password;
         this.name = name;
