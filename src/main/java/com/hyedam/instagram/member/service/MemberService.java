@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface MemberService {
     Member signup(MemberSignupRequestDto requestDto);
-    Member getProfile(UUID uuid);
-    Member updateProfile(UUID uuid, MemberUpdateRequestDto requestDto);
-    void withdraw(UUID uuid);
+    Member getProfile(UUID id);
+    Member updateProfile(UUID id, MemberUpdateRequestDto requestDto);
+    void withdraw(UUID id);
 }

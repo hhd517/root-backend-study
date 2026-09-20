@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public record MemberResponseDto(
         @Schema(description = "회원 고유 식별자")
-        UUID uuid,
+        UUID id,
 
         @Schema(description = "로그인 아이디")
         String loginId,

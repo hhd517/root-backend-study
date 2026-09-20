@@ -6,6 +6,6 @@ import java.util.UUID;
 
 public interface MemberRepository {
     Member save(Member member);
-    Optional<Member> findByUuid(UUID uuid);
+    Optional<Member> findById(UUID id);
     Optional<Member> findByLoginId(String loginId);
 }

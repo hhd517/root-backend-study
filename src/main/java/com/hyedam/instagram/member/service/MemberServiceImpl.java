@@ -40,13 +40,13 @@ public class MemberServiceImpl implements MemberService {
     }
 
     @Override
-    public Member getProfile(UUID uuid) {
-        return getActiveMember(uuid);
+    public Member getProfile(UUID id) {
+        return getActiveMember(id);
     }
 
     @Override
-    public Member updateProfile(UUID uuid, MemberUpdateRequestDto requestDto) {
-        Member member = getActiveMember(uuid);
+    public Member updateProfile(UUID id, MemberUpdateRequestDto requestDto) {
+        Member member = getActiveMember(id);
         member.updateProfile(
                 requestDto.name(),
                 requestDto.username(),
@@ -57,14 +57,14 @@ public class MemberServiceImpl implements MemberService {
     }
 
     @Override
-    public void withdraw(UUID uuid) {
-        Member member = getActiveMember(uuid);
+    public void withdraw(UUID id) {
+        Member member = getActiveMember(id);
         member.withdraw();
         memberRepository.save(member);
     }
 
-    private Member getActiveMember(UUID uuid) {
-        Member member = memberRepository.findByUuid(uuid)
+    private Member getActiveMember(UUID id) {
+        Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new MemberNotFoundException("회원이 존재하지 않습니다."));
         if (member.isDeleted()) {
             throw new MemberAlreadyWithdrawnException("탈퇴한 회원입니다.");
