@@ -7,12 +7,11 @@ import com.hyedam.instagram.member.entity.Member;
 import com.hyedam.instagram.member.service.MemberService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.UUID;
 
 @Tag(name = "Member", description = "회원 API")
 @RestController
@@ -30,24 +29,24 @@ public class MemberController {
     }
 
     @Operation(summary = "프로필 조회")
-    @GetMapping("/{uuid}")
-    public ResponseEntity<MemberResponseDto> getProfile(@PathVariable UUID uuid) {
-        Member member = memberService.getProfile(uuid);
+    @GetMapping("/{memberId}")
+    public ResponseEntity<MemberResponseDto> getProfile(@PathVariable UUID memberId) {
+        Member member = memberService.getProfile(memberId);
         return ResponseEntity.ok(MemberResponseDto.from(member));
     }
 
     @Operation(summary = "프로필 수정")
-    @PatchMapping("/{uuid}")
+    @PatchMapping("/{memberId}")
     public ResponseEntity<MemberResponseDto> updateProfile(
-            @PathVariable UUID uuid, @RequestBody MemberUpdateRequestDto requestDto) {
-        Member member = memberService.updateProfile(uuid, requestDto);
+            @PathVariable UUID memberId, @RequestBody MemberUpdateRequestDto requestDto) {
+        Member member = memberService.updateProfile(memberId, requestDto);
         return ResponseEntity.ok(MemberResponseDto.from(member));
     }
 
     @Operation(summary = "회원 탈퇴")
-    @DeleteMapping("/{uuid}")
-    public ResponseEntity<Void> withdraw(@PathVariable UUID uuid) {
-        memberService.withdraw(uuid);
+    @DeleteMapping("/{memberId}")
+    public ResponseEntity<Void> withdraw(@PathVariable UUID memberId) {
+        memberService.withdraw(memberId);
         return ResponseEntity.noContent().build();
     }
 }
