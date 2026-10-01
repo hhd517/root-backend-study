@@ -8,6 +8,8 @@ import com.hyedam.instagram.member.service.MemberService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.UUID;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +25,7 @@ public class MemberController {
 
     @Operation(summary = "회원가입")
     @PostMapping
-    public ResponseEntity<MemberResponseDto> signup(@RequestBody MemberSignupRequestDto requestDto) {
+    public ResponseEntity<MemberResponseDto> signup(@Valid @RequestBody MemberSignupRequestDto requestDto) {
         Member member = memberService.signup(requestDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(MemberResponseDto.from(member));
     }
@@ -38,7 +40,7 @@ public class MemberController {
     @Operation(summary = "프로필 수정")
     @PatchMapping("/{memberId}")
     public ResponseEntity<MemberResponseDto> updateProfile(
-            @PathVariable UUID memberId, @RequestBody MemberUpdateRequestDto requestDto) {
+            @PathVariable UUID memberId, @Valid @RequestBody MemberUpdateRequestDto requestDto) {
         Member member = memberService.updateProfile(memberId, requestDto);
         return ResponseEntity.ok(MemberResponseDto.from(member));
     }
