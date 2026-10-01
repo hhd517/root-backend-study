@@ -2,16 +2,31 @@ package com.hyedam.instagram.member.entity;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
-import lombok.Getter;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
 @Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Member {
+
+    @Id
     private UUID id;
+
     private String loginId;
     private String password;
     private String name;
     private String username;
+
+    @Enumerated(EnumType.STRING)
     private Gender gender;
+
     private String bio;
     private String link;
     private boolean deleted;
