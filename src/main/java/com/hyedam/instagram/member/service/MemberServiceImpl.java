@@ -1,17 +1,15 @@
 package com.hyedam.instagram.member.service;
 
+import com.hyedam.instagram.global.exception.CustomException;
+import com.hyedam.instagram.global.exception.ErrorCode;
 import com.hyedam.instagram.member.dto.MemberSignupRequestDto;
 import com.hyedam.instagram.member.dto.MemberUpdateRequestDto;
 import com.hyedam.instagram.member.entity.Member;
-import com.hyedam.instagram.member.exception.DuplicateLoginIdException;
-import com.hyedam.instagram.member.exception.MemberAlreadyWithdrawnException;
-import com.hyedam.instagram.member.exception.MemberNotFoundException;
 import com.hyedam.instagram.member.repository.MemberRepository;
 import com.hyedam.instagram.member.util.PasswordEncoder;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -24,7 +22,7 @@ public class MemberServiceImpl implements MemberService {
     public Member signup(MemberSignupRequestDto requestDto) {
         memberRepository.findByLoginId(requestDto.loginId())
                 .ifPresent(m -> {
-                    throw new DuplicateLoginIdException("이미 존재하는 아이디입니다.");
+                    throw new CustomException(ErrorCode.DUPLICATE_LOGIN_ID);
                 });
 
         String encodedPassword = passwordEncoder.encode(requestDto.password());
@@ -65,9 +63,9 @@ public class MemberServiceImpl implements MemberService {
 
     private Member getActiveMember(UUID id) {
         Member member = memberRepository.findById(id)
-                .orElseThrow(() -> new MemberNotFoundException("회원이 존재하지 않습니다."));
+                .orElseThrow(() -> new CustomException(ErrorCode.MEMBER_NOT_FOUND));
         if (member.isDeleted()) {
-            throw new MemberAlreadyWithdrawnException("탈퇴한 회원입니다.");
+            throw new CustomException(ErrorCode.MEMBER_ALREADY_WITHDRAWN);
         }
         return member;
     }
