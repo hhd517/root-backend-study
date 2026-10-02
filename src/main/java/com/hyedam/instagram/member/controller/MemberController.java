@@ -1,5 +1,6 @@
 package com.hyedam.instagram.member.controller;
 
+import com.hyedam.instagram.global.common.ApiResponse;
 import com.hyedam.instagram.member.dto.MemberResponseDto;
 import com.hyedam.instagram.member.dto.MemberSignupRequestDto;
 import com.hyedam.instagram.member.dto.MemberUpdateRequestDto;
@@ -25,30 +26,30 @@ public class MemberController {
 
     @Operation(summary = "회원가입")
     @PostMapping
-    public ResponseEntity<MemberResponseDto> signup(@Valid @RequestBody MemberSignupRequestDto requestDto) {
+    public ResponseEntity<ApiResponse<MemberResponseDto>> signup(@Valid @RequestBody MemberSignupRequestDto requestDto) {
         Member member = memberService.signup(requestDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(MemberResponseDto.from(member));
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(MemberResponseDto.from(member)));
     }
 
     @Operation(summary = "프로필 조회")
     @GetMapping("/{memberId}")
-    public ResponseEntity<MemberResponseDto> getProfile(@PathVariable UUID memberId) {
+    public ResponseEntity<ApiResponse<MemberResponseDto>> getProfile(@PathVariable UUID memberId) {
         Member member = memberService.getProfile(memberId);
-        return ResponseEntity.ok(MemberResponseDto.from(member));
+        return ResponseEntity.ok(ApiResponse.success(MemberResponseDto.from(member)));
     }
 
     @Operation(summary = "프로필 수정")
     @PatchMapping("/{memberId}")
-    public ResponseEntity<MemberResponseDto> updateProfile(
+    public ResponseEntity<ApiResponse<MemberResponseDto>> updateProfile(
             @PathVariable UUID memberId, @Valid @RequestBody MemberUpdateRequestDto requestDto) {
         Member member = memberService.updateProfile(memberId, requestDto);
-        return ResponseEntity.ok(MemberResponseDto.from(member));
+        return ResponseEntity.ok(ApiResponse.success(MemberResponseDto.from(member)));
     }
 
     @Operation(summary = "회원 탈퇴")
     @DeleteMapping("/{memberId}")
-    public ResponseEntity<Void> withdraw(@PathVariable UUID memberId) {
+    public ResponseEntity<ApiResponse<Void>> withdraw(@PathVariable UUID memberId) {
         memberService.withdraw(memberId);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(ApiResponse.success(null));
     }
 }
