@@ -25,6 +25,10 @@ public class MemberServiceImpl implements MemberService {
                     throw new CustomException(ErrorCode.DUPLICATE_LOGIN_ID);
                 });
 
+        if (memberRepository.existsByUsername(requestDto.username())) {
+            throw new CustomException(ErrorCode.DUPLICATE_USERNAME);
+        }
+
         String encodedPassword = passwordEncoder.encode(requestDto.password());
         Member member = Member.create(
                 requestDto.loginId(),
@@ -45,6 +49,12 @@ public class MemberServiceImpl implements MemberService {
     @Override
     public Member updateProfile(UUID id, MemberUpdateRequestDto requestDto) {
         Member member = getActiveMember(id);
+
+        if (!member.getUsername().equals(requestDto.username())
+                && memberRepository.existsByUsername(requestDto.username())) {
+            throw new CustomException(ErrorCode.DUPLICATE_USERNAME);
+        }
+
         member.updateProfile(
                 requestDto.name(),
                 requestDto.username(),
