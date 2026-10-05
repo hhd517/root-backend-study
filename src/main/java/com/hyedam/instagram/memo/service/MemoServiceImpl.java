@@ -7,6 +7,7 @@ import com.hyedam.instagram.memo.repository.MemoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
@@ -23,8 +24,15 @@ public class MemoServiceImpl implements MemoService {
 
     @Override
     public Memo getMemo(UUID memberId) {
-        return memoRepository.findByMemberId(memberId)
+        Memo memo = memoRepository.findByMemberId(memberId)
                 .orElseThrow(() -> new CustomException(ErrorCode.MEMO_NOT_FOUND));
+
+        if (memo.getCreatedAt().isBefore(LocalDateTime.now().minusHours(24))) {
+            memoRepository.deleteById(memo.getId());
+            throw new CustomException(ErrorCode.MEMO_NOT_FOUND);
+        }
+
+        return memo;
     }
 
     @Override
