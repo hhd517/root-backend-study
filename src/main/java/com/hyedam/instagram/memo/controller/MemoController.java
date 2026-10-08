@@ -25,7 +25,7 @@ public class MemoController {
 
     @Operation(summary = "메모 작성")
     @PostMapping
-    public ResponseEntity<ApiResponse<MemoResponseDto>> create(@PathVariable UUID memberId, @Valid @RequestBody MemoCreateRequestDto requestDto) {
+    public ResponseEntity<ApiResponse<MemoResponseDto>> createMemo(@PathVariable UUID memberId, @Valid @RequestBody MemoCreateRequestDto requestDto) {
         Memo memo = memoService.create(memberId, requestDto.content());
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(MemoResponseDto.from(memo)));
     }
@@ -39,7 +39,7 @@ public class MemoController {
 
     @Operation(summary = "메모 삭제")
     @DeleteMapping("/{memoId}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID memoId, @PathVariable UUID memberId) {
+    public ResponseEntity<ApiResponse<Void>> deleteMemo(@PathVariable UUID memoId, @PathVariable UUID memberId) {
         memoService.delete(memoId, memberId);
         return ResponseEntity.ok(ApiResponse.success(null));
     }
