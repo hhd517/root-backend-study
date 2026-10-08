@@ -15,20 +15,38 @@ import lombok.NoArgsConstructor;
 public class Member {
 
     @Id
+    @Column(name = "id")
     private UUID id;
 
+    @Column(name = "login_id")
     private String loginId;
+
+    @Column(name = "password")
     private String password;
+
+    @Column(name = "name")
     private String name;
+
+    @Column(name = "username")
     private String username;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "gender")
     private Gender gender;
 
+    @Column(name = "bio")
     private String bio;
+
+    @Column(name = "link")
     private String link;
+
+    @Column(name = "is_deleted")
     private boolean isDeleted;
+
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     private Member(String loginId, String password, String name, String username,
