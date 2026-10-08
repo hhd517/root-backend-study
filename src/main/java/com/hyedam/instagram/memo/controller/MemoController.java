@@ -1,6 +1,7 @@
 package com.hyedam.instagram.memo.controller;
 
 import com.hyedam.instagram.global.common.ApiResponse;
+import com.hyedam.instagram.global.common.ResponseUtil;
 import com.hyedam.instagram.memo.dto.MemoCreateRequestDto;
 import com.hyedam.instagram.memo.dto.MemoResponseDto;
 import com.hyedam.instagram.memo.entity.Memo;
@@ -10,15 +11,12 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.UUID;
 
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Memo", description = "메모 API")
 @RestController
 @RequestMapping("/api/v1/memos")
-@RequiredArgsConstructor
 public class MemoController {
 
     private final MemoService memoService;
@@ -27,20 +25,24 @@ public class MemoController {
     @PostMapping
     public ResponseEntity<ApiResponse<MemoResponseDto>> createMemo(@Valid @RequestBody MemoCreateRequestDto requestDto) {
         Memo memo = memoService.create(requestDto.memberId(), requestDto.content());
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(MemoResponseDto.from(memo)));
+        return ResponseUtil.created(MemoResponseDto.from(memo));
     }
 
     @Operation(summary = "메모 조회")
     @GetMapping
     public ResponseEntity<ApiResponse<MemoResponseDto>> getMemo(@RequestParam UUID memberId) {
         Memo memo = memoService.getMemo(memberId);
-        return ResponseEntity.ok(ApiResponse.success(MemoResponseDto.from(memo)));
+        return ResponseUtil.ok(MemoResponseDto.from(memo));
     }
 
     @Operation(summary = "메모 삭제")
     @DeleteMapping("/{memoId}")
     public ResponseEntity<ApiResponse<Void>> deleteMemo(@PathVariable UUID memoId, @RequestParam UUID memberId) {
         memoService.delete(memoId, memberId);
-        return ResponseEntity.ok(ApiResponse.success(null));
+        return ResponseUtil.ok(null);
+    }
+
+    public MemoController(MemoService memoService) {
+        this.memoService = memoService;
     }
 }
