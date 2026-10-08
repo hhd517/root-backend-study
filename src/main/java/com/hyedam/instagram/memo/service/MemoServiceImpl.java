@@ -24,14 +24,8 @@ public class MemoServiceImpl implements MemoService {
 
     @Override
     public Memo getMemo(UUID memberId) {
-        Memo memo = memoRepository.findByMemberId(memberId)
+        Memo memo = memoRepository.findByMemberIdAndCreatedAtAfter(memberId, LocalDateTime.now().minusHours(24))
                 .orElseThrow(() -> new CustomException(ErrorCode.MEMO_NOT_FOUND));
-
-        if (memo.getCreatedAt().isBefore(LocalDateTime.now().minusHours(24))) {
-            memoRepository.deleteById(memo.getId());
-            throw new CustomException(ErrorCode.MEMO_NOT_FOUND);
-        }
-
         return memo;
     }
 
