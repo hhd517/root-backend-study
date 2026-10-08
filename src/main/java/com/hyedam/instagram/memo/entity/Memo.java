@@ -27,6 +27,9 @@ public class Memo {
     @Column(name = "content")
     private String content;
 
+    @Column(name = "is_deleted")
+    private boolean isDeleted;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
@@ -34,10 +37,15 @@ public class Memo {
         this.id = UUID.randomUUID();
         this.memberId = memberId;
         this.content = content;
+        this.isDeleted = false;
         this.createdAt = LocalDateTime.now();
     }
 
     public static Memo create(UUID memberId, String content) {
         return new Memo(memberId, content);
+    }
+
+    public void delete() {
+        this.isDeleted = true;
     }
 }

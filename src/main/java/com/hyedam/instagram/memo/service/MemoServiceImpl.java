@@ -24,9 +24,8 @@ public class MemoServiceImpl implements MemoService {
 
     @Override
     public Memo getMemo(UUID memberId) {
-        Memo memo = memoRepository.findByMemberIdAndCreatedAtAfter(memberId, LocalDateTime.now().minusHours(24))
+        return memoRepository.findByMemberIdAndCreatedAtAfterAndIsDeletedFalse(memberId, LocalDateTime.now().minusHours(24))
                 .orElseThrow(() -> new CustomException(ErrorCode.MEMO_NOT_FOUND));
-        return memo;
     }
 
     @Override
@@ -38,6 +37,7 @@ public class MemoServiceImpl implements MemoService {
             throw new CustomException(ErrorCode.MEMO_ACCESS_DENIED);
         }
 
-        memoRepository.deleteById(memoId);
+        memo.delete();
+        memoRepository.save(memo);
     }
 }
