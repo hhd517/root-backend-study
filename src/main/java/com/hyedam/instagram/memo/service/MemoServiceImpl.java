@@ -30,12 +30,8 @@ public class MemoServiceImpl implements MemoService {
 
     @Override
     public void delete(UUID memoId, UUID memberId) {
-        Memo memo = memoRepository.findById(memoId)
-                .orElseThrow(() -> new CustomException(ErrorCode.MEMO_NOT_FOUND));
-
-        if (!memo.getMemberId().equals(memberId)) {
-            throw new CustomException(ErrorCode.MEMO_ACCESS_DENIED);
-        }
+        Memo memo = memoRepository.findByIdAndMemberId(memoId, memberId)
+                .orElseThrow(() -> new CustomException(ErrorCode.MEMO_ACCESS_DENIED));
 
         memo.delete();
         memoRepository.save(memo);
