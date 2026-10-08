@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Memo", description = "메모 API")
 @RestController
-@RequestMapping("/api/v1/members/{memberId}/memos")
+@RequestMapping("/api/v1/memos")
 @RequiredArgsConstructor
 public class MemoController {
 
@@ -25,21 +25,21 @@ public class MemoController {
 
     @Operation(summary = "메모 작성")
     @PostMapping
-    public ResponseEntity<ApiResponse<MemoResponseDto>> createMemo(@PathVariable UUID memberId, @Valid @RequestBody MemoCreateRequestDto requestDto) {
-        Memo memo = memoService.create(memberId, requestDto.content());
+    public ResponseEntity<ApiResponse<MemoResponseDto>> createMemo(@Valid @RequestBody MemoCreateRequestDto requestDto) {
+        Memo memo = memoService.create(requestDto.memberId(), requestDto.content());
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(MemoResponseDto.from(memo)));
     }
 
     @Operation(summary = "메모 조회")
     @GetMapping
-    public ResponseEntity<ApiResponse<MemoResponseDto>> getMemo(@PathVariable UUID memberId) {
+    public ResponseEntity<ApiResponse<MemoResponseDto>> getMemo(@RequestParam UUID memberId) {
         Memo memo = memoService.getMemo(memberId);
         return ResponseEntity.ok(ApiResponse.success(MemoResponseDto.from(memo)));
     }
 
     @Operation(summary = "메모 삭제")
     @DeleteMapping("/{memoId}")
-    public ResponseEntity<ApiResponse<Void>> deleteMemo(@PathVariable UUID memoId, @PathVariable UUID memberId) {
+    public ResponseEntity<ApiResponse<Void>> deleteMemo(@PathVariable UUID memoId, @RequestParam UUID memberId) {
         memoService.delete(memoId, memberId);
         return ResponseEntity.ok(ApiResponse.success(null));
     }
