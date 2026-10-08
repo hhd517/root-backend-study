@@ -9,5 +9,5 @@ import java.util.UUID;
 
 public interface MemoRepository extends JpaRepository<Memo, UUID> {
     Optional<Memo> findByIdAndMemberId(UUID id, UUID memberId);
-    Optional<Memo> findByMemberIdAndCreatedAtAfterAndIsDeletedFalse(UUID memberId, LocalDateTime time);
+    Optional<Memo> findByMemberIdAndExpireAtAfterAndIsDeletedFalse(UUID memberId, LocalDateTime time);
 }

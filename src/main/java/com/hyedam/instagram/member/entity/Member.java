@@ -1,8 +1,8 @@
 package com.hyedam.instagram.member.entity;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
+import com.hyedam.instagram.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "member")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Member {
+public class Member extends BaseEntity {
 
     @Id
     @Column(name = "id")
@@ -43,12 +43,6 @@ public class Member {
     @Column(name = "is_deleted")
     private boolean isDeleted;
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
-
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
-
     private Member(String loginId, String password, String name, String username,
                    Gender gender, String bio, String link) {
         this.id = UUID.randomUUID();
@@ -60,8 +54,6 @@ public class Member {
         this.bio = bio;
         this.link = link;
         this.isDeleted = false;
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = this.createdAt;
     }
 
     public static Member create(String loginId, String password, String name, String username,
@@ -76,11 +68,9 @@ public class Member {
         this.gender = gender;
         this.bio = bio;
         this.link = link;
-        this.updatedAt = LocalDateTime.now();
     }
 
     public void withdraw() {
         this.isDeleted = true;
-        this.updatedAt = LocalDateTime.now();
     }
 }
