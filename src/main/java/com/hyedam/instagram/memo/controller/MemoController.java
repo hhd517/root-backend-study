@@ -8,6 +8,8 @@ import com.hyedam.instagram.memo.entity.Memo;
 import com.hyedam.instagram.memo.service.MemoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.validation.Valid;
@@ -24,7 +26,7 @@ public class MemoController {
     @Operation(summary = "메모 작성")
     @PostMapping
     public ResponseEntity<ApiResponse<MemoResponseDto>> createMemo(@Valid @RequestBody MemoCreateRequestDto requestDto) {
-        Memo memo = memoService.create(requestDto.memberId(), requestDto.content());
+        Memo memo = memoService. create(requestDto.memberId(), requestDto.content());
         return ResponseUtil.created(MemoResponseDto.from(memo));
     }
 
@@ -33,6 +35,15 @@ public class MemoController {
     public ResponseEntity<ApiResponse<MemoResponseDto>> getMemo(@RequestParam UUID memberId) {
         Memo memo = memoService.getMemo(memberId);
         return ResponseUtil.ok(MemoResponseDto.from(memo));
+    }
+
+    @Operation(summary = "메모 목록 조회")
+    @GetMapping("/list")
+    public ResponseEntity<ApiResponse<List<MemoResponseDto>>> getMemoList() {
+        List<MemoResponseDto> response = memoService.getMemoList().stream()
+                .map(MemoResponseDto::from)
+                .toList();
+        return ResponseUtil.ok(response);
     }
 
     @Operation(summary = "메모 삭제")
