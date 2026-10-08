@@ -20,10 +20,9 @@ public class MemberServiceImpl implements MemberService {
 
     @Override
     public Member signup(MemberSignupRequestDto requestDto) {
-        memberRepository.findByLoginId(requestDto.loginId())
-                .ifPresent(m -> {
-                    throw new CustomException(ErrorCode.DUPLICATE_LOGIN_ID);
-                });
+        if (memberRepository.existsByLoginId(requestDto.loginId())) {
+            throw new CustomException(ErrorCode.DUPLICATE_LOGIN_ID);
+        }
 
         if (memberRepository.existsByUsername(requestDto.username())) {
             throw new CustomException(ErrorCode.DUPLICATE_USERNAME);
