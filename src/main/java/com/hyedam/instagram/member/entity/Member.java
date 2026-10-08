@@ -29,7 +29,7 @@ public class Member {
 
     private String bio;
     private String link;
-    private boolean deleted;
+    private boolean isDeleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -43,7 +43,7 @@ public class Member {
         this.gender = gender;
         this.bio = bio;
         this.link = link;
-        this.deleted = false;
+        this.isDeleted = false;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = this.createdAt;
     }
@@ -64,7 +64,7 @@ public class Member {
     }
 
     public void withdraw() {
-        this.deleted = true;
+        this.isDeleted = true;
         this.updatedAt = LocalDateTime.now();
     }
 }
