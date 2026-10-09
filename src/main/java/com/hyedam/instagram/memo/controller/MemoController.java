@@ -9,6 +9,7 @@ import com.hyedam.instagram.memo.service.MemoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
@@ -39,9 +40,10 @@ public class MemoController {
 
     @Operation(summary = "메모 목록 조회")
     @GetMapping("/list")
-    public ResponseEntity<ApiResponse<List<MemoResponseDto>>> getMemoList() {
+    public ResponseEntity<ApiResponse<List<MemoResponseDto>>> getMemoList(@RequestParam UUID memberId) {
         List<MemoResponseDto> response = memoService.getMemoList().stream()
-                .map(MemoResponseDto::from)
+                .map(memo -> MemoResponseDto.from(memo, memberId))
+                .sorted(Comparator.comparing(MemoResponseDto::isMine).reversed())
                 .toList();
         return ResponseUtil.ok(response);
     }

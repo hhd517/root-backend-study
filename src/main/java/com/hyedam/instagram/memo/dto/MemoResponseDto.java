@@ -17,13 +17,26 @@ public record MemoResponseDto(
         String content,
 
         @Schema(description = "메모 작성 시각")
-        LocalDateTime createdAt) {
+        LocalDateTime createdAt,
+
+        @Schema(description = "조회 요청자 본인이 작성한 메모인지 여부")
+        boolean isMine) {
 
     public static MemoResponseDto from(Memo memo) {
         return new MemoResponseDto(
                 memo.getId(),
                 memo.getMemberId(),
                 memo.getContent(),
-                memo.getCreatedAt());
+                memo.getCreatedAt(),
+                true);
+    }
+
+    public static MemoResponseDto from(Memo memo, UUID requesterId) {
+        return new MemoResponseDto(
+                memo.getId(),
+                memo.getMemberId(),
+                memo.getContent(),
+                memo.getCreatedAt(),
+                memo.getMemberId().equals(requesterId));
     }
 }
