@@ -1,22 +1,47 @@
 package com.hyedam.instagram.member.entity;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
-import lombok.Getter;
 
+import com.hyedam.instagram.global.entity.BaseEntity;
+import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "member")
 @Getter
-public class Member {
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class Member extends BaseEntity {
+
+    @Id
+    @Column(name = "id")
     private UUID id;
+
+    @Column(name = "login_id")
     private String loginId;
+
+    @Column(name = "password")
     private String password;
+
+    @Column(name = "name")
     private String name;
+
+    @Column(name = "username")
     private String username;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "gender")
     private Gender gender;
+
+    @Column(name = "bio")
     private String bio;
+
+    @Column(name = "link")
     private String link;
-    private boolean deleted;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+
+    @Column(name = "is_deleted")
+    private boolean isDeleted;
 
     private Member(String loginId, String password, String name, String username,
                    Gender gender, String bio, String link) {
@@ -28,9 +53,7 @@ public class Member {
         this.gender = gender;
         this.bio = bio;
         this.link = link;
-        this.deleted = false;
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = this.createdAt;
+        this.isDeleted = false;
     }
 
     public static Member create(String loginId, String password, String name, String username,
@@ -45,11 +68,9 @@ public class Member {
         this.gender = gender;
         this.bio = bio;
         this.link = link;
-        this.updatedAt = LocalDateTime.now();
     }
 
     public void withdraw() {
-        this.deleted = true;
-        this.updatedAt = LocalDateTime.now();
+        this.isDeleted = true;
     }
 }
