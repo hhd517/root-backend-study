@@ -14,7 +14,7 @@ import java.util.UUID;
 
 /**
  * 요청 헤더의 세션키로 세션을 조회해 SessionContext(ThreadLocal)에 담는다.
- * 유효하지 않은 세션키는 무시하고(비로그인 상태로) 통과시키며, 인증 필요 여부는 각 API에서 판단한다.
+ * excludedRoutes는 (HTTP 메서드, 경로패턴) 쌍으로, 메서드까지 일치해야 제외된다.
  */
 public class SessionFilter extends OncePerRequestFilter {
 
@@ -22,18 +22,19 @@ public class SessionFilter extends OncePerRequestFilter {
 
     private final SessionStore sessionStore;
     private final String headerName;
-    private final List<String> excludedPaths;
+    private final List<ExcludedRoute> excludedRoutes;
 
-    public SessionFilter(SessionStore sessionStore, String headerName, List<String> excludedPaths) {
+    public SessionFilter(SessionStore sessionStore, String headerName, List<ExcludedRoute> excludedRoutes) {
         this.sessionStore = sessionStore;
         this.headerName = headerName;
-        this.excludedPaths = List.copyOf(excludedPaths);
+        this.excludedRoutes = List.copyOf(excludedRoutes);
     }
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String uri = request.getRequestURI();
-        return excludedPaths.stream().anyMatch(pattern -> PATH_MATCHER.match(pattern, uri));
+        String method = request.getMethod();
+        return excludedRoutes.stream().anyMatch(route -> route.matches(method, uri));
     }
 
     @Override
@@ -47,8 +48,15 @@ public class SessionFilter extends OncePerRequestFilter {
         try {
             filterChain.doFilter(request, response);
         } finally {
-            // 스레드풀 재사용으로 인한 세션 누수 방지
             SessionContext.clear();
+        }
+    }
+
+    /** method가 "*"이면 메서드 무관, 그 외엔 메서드까지 정확히 일치해야 매칭 */
+    public record ExcludedRoute(String method, String pathPattern) {
+        boolean matches(String requestMethod, String requestUri) {
+            boolean methodMatches = method.equals("*") || method.equalsIgnoreCase(requestMethod);
+            return methodMatches && PATH_MATCHER.match(pathPattern, requestUri);
         }
     }
 }
