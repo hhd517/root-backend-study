@@ -5,6 +5,7 @@ import com.hyedam.instagram.global.common.ResponseUtil;
 import com.hyedam.instagram.global.config.SwaggerConfig;
 import com.hyedam.instagram.global.session.SessionContext;
 import com.hyedam.instagram.memo.dto.MemoCreateRequestDto;
+import com.hyedam.instagram.memo.dto.MemoListResponseDto;
 import com.hyedam.instagram.memo.dto.MemoResponseDto;
 import com.hyedam.instagram.memo.entity.Memo;
 import com.hyedam.instagram.memo.service.MemoService;
@@ -53,6 +54,20 @@ public class MemoController {
                 .sorted(Comparator.comparing(MemoResponseDto::isMine).reversed())
                 .toList();
         return ResponseUtil.ok(response);
+    }
+
+    @Operation(summary = "메모 목록 조회 (MyBatis)", description = "MyBatis 기반으로 메모 목록을 조회하며, 로그인한 본인의 메모가 맨 앞에 온다.")
+    @GetMapping("/list/v1")
+    public ResponseEntity<ApiResponse<List<MemoListResponseDto>>> getMemoListV1() {
+        UUID memberId = SessionContext.requireMemberId();
+        return ResponseUtil.ok(memoService.getMemoListV1(memberId));
+    }
+
+    @Operation(summary = "메모 목록 조회 (JPQL)", description = "JPQL 기반으로 메모 목록을 조회하며, 로그인한 본인의 메모가 맨 앞에 온다.")
+    @GetMapping("/list/v2")
+    public ResponseEntity<ApiResponse<List<MemoListResponseDto>>> getMemoListV2() {
+        UUID memberId = SessionContext.requireMemberId();
+        return ResponseUtil.ok(memoService.getMemoListV2(memberId));
     }
 
     @Operation(summary = "메모 삭제", description = "로그인한 본인이 작성한 메모만 삭제할 수 있다.")

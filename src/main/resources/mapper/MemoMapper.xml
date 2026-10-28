@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hyedam.instagram.mapper.MemoMapper">
+
+    <resultMap id="memoListResultMap" type="com.hyedam.instagram.memo.dto.MemoListResponseDto">
+        <constructor>
+            <idArg column="id" javaType="java.util.UUID" typeHandler="com.hyedam.instagram.mapper.MyBatisUuidTypeHandler"/>
+            <arg column="member_id" javaType="java.util.UUID" typeHandler="com.hyedam.instagram.mapper.MyBatisUuidTypeHandler"/>
+            <arg column="nickname" javaType="java.lang.String"/>
+            <arg column="content" javaType="java.lang.String"/>
+            <arg column="created_at" javaType="java.time.LocalDateTime"/>
+            <arg column="is_mine" javaType="java.lang.Boolean"/>
+        </constructor>
+    </resultMap>
+
+    <select id="findMemoList" resultMap="memoListResultMap">
+        SELECT
+        BIN_TO_UUID(m.id)         AS id,
+        BIN_TO_UUID(m.member_id)  AS member_id,
+        me.username               AS nickname,
+        m.content                 AS content,
+        m.created_at              AS created_at,
+        CASE WHEN m.member_id = UUID_TO_BIN(#{requesterId}) THEN TRUE ELSE FALSE END AS is_mine
+        FROM memo m
+        INNER JOIN member me ON m.member_id = me.id
+        WHERE m.is_deleted = FALSE
+        AND m.expire_at > NOW()
+        ORDER BY is_mine DESC, m.created_at DESC
+    </select>
+
+</mapper>

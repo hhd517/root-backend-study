@@ -2,7 +2,9 @@ package com.hyedam.instagram.memo.service;
 
 import com.hyedam.instagram.global.exception.CustomException;
 import com.hyedam.instagram.global.exception.ErrorCode;
+import com.hyedam.instagram.mapper.MemoMapper;
 import com.hyedam.instagram.member.repository.MemberRepository;
+import com.hyedam.instagram.memo.dto.MemoListResponseDto;
 import com.hyedam.instagram.memo.entity.Memo;
 import com.hyedam.instagram.memo.repository.MemoRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +20,7 @@ public class MemoServiceImpl implements MemoService {
 
     private final MemoRepository memoRepository;
     private final MemberRepository memberRepository;
+    private final MemoMapper memoMapper;
 
     @Override
     public Memo create(UUID memberId, String content) {
@@ -38,6 +41,16 @@ public class MemoServiceImpl implements MemoService {
     @Override
     public List<Memo> getMemoList() {
         return memoRepository.findAllByExpireAtAfterAndIsDeletedFalse(LocalDateTime.now());
+    }
+
+    @Override
+    public List<MemoListResponseDto> getMemoListV1(UUID requesterId) {
+        return memoMapper.findMemoList(requesterId.toString());
+    }
+
+    @Override
+    public List<MemoListResponseDto> getMemoListV2(UUID requesterId) {
+        return memoRepository.findMemoListWithIsMine(requesterId);
     }
 
     @Override
